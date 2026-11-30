@@ -31,6 +31,7 @@ import com.proyecto.spring.modelos.Comunidad;
 import com.proyecto.spring.repository.ComunidadRepository;
 import com.proyecto.spring.servicios.ComunidadService;
 import com.proyecto.spring.servicios.PermisosService;
+import com.proyecto.spring.util.ImagenesStorage;
 
 @RestController
 @RequestMapping("/api/comunidades")
@@ -44,6 +45,9 @@ public class ComunidadController {
 
     @Autowired
     private ComunidadRepository comunidadRepository;
+
+    @Autowired
+    private ImagenesStorage imagenes;
 
     @Autowired
     private PermisosService permisosService;
@@ -72,7 +76,7 @@ public class ComunidadController {
     @GetMapping("/imagen/{nombreImagen}")
     public ResponseEntity<byte[]> getImage(@PathVariable String nombreImagen) {
         try {
-            Path imagePath = Paths.get("src/main/resources/static/imagenes/comunidades", nombreImagen);
+            Path imagePath = imagenes.ruta("comunidades", nombreImagen);
 
             if (!Files.exists(imagePath)) {
                 return ResponseEntity.notFound().build();
@@ -128,11 +132,7 @@ public class ComunidadController {
             }
 
             if (imagen != null && !imagen.isEmpty()) {
-                String nombreArchivo = System.currentTimeMillis() + "_" + imagen.getOriginalFilename();
-                Path ruta = Paths.get("src/main/resources/static/imagenes/comunidades/" + nombreArchivo);
-                Files.createDirectories(ruta.getParent());
-                Files.write(ruta, imagen.getBytes());
-                comunidad.setImagen(nombreArchivo);
+                comunidad.setImagen(imagenes.guardar("comunidades", imagen));
             }
 
             Comunidad guardado = comunidadService.crear(comunidad);
@@ -179,22 +179,10 @@ public class ComunidadController {
             }
 
             if (imagen != null && !imagen.isEmpty()) {
-                comunidadRepository.findById(id).ifPresent(comunidadVieja -> {
-                    String viejaImagen = comunidadVieja.getImagen();
-                    if (viejaImagen != null && !viejaImagen.isBlank()) {
-                        try {
-                            Files.deleteIfExists(Paths.get("src/main/resources/static/imagenes/comunidades", viejaImagen));
-                        } catch (IOException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                });
+                comunidadRepository.findById(id).ifPresent(comunidadVieja ->
+                        imagenes.eliminar("comunidades", comunidadVieja.getImagen()));
 
-                String nombreArchivo = System.currentTimeMillis() + "_" + imagen.getOriginalFilename();
-                Path ruta = Paths.get("src/main/resources/static/imagenes/comunidades/" + nombreArchivo);
-                Files.createDirectories(ruta.getParent());
-                Files.write(ruta, imagen.getBytes());
-                datosActualizados.setImagen(nombreArchivo);
+                datosActualizados.setImagen(imagenes.guardar("comunidades", imagen));
             }
 
             return comunidadService.actualizar(id, datosActualizados)

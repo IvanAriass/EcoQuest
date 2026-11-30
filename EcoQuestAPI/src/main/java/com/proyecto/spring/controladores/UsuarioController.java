@@ -29,6 +29,7 @@ import com.proyecto.spring.dto.UsuarioDTO;
 import com.proyecto.spring.modelos.Usuario;
 import com.proyecto.spring.repository.UsuarioRepository;
 import com.proyecto.spring.servicios.UsuarioService;
+import com.proyecto.spring.util.ImagenesStorage;
 
 @RestController
 @RequestMapping("/api/usuarios")
@@ -39,6 +40,9 @@ public class UsuarioController {
 
     @Autowired
     private UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private ImagenesStorage imagenes;
 
     @GetMapping
     public List<UsuarioDTO> obtenerTodos() {
@@ -64,7 +68,7 @@ public class UsuarioController {
     @GetMapping("/imagen/{nombreImagen}")
     public ResponseEntity<byte[]> getImage(@PathVariable String nombreImagen) {
         try {
-            Path imagePath = Paths.get("src/main/resources/static/imagenes/usuarios", nombreImagen);
+            Path imagePath = imagenes.ruta("usuarios", nombreImagen);
 
             if (!Files.exists(imagePath)) {
                 return ResponseEntity.notFound().build();
@@ -112,11 +116,7 @@ public class UsuarioController {
             Usuario usuario = mapper.readValue(usuarioJson, Usuario.class);
 
             if (imagen != null && !imagen.isEmpty()) {
-                String nombreArchivo = System.currentTimeMillis() + "_" + imagen.getOriginalFilename();
-                Path ruta = Paths.get("src/main/resources/static/imagenes/usuarios/" + nombreArchivo);
-                Files.createDirectories(ruta.getParent());
-                Files.write(ruta, imagen.getBytes());
-                usuario.setImagen(nombreArchivo);
+                usuario.setImagen(imagenes.guardar("usuarios", imagen));
             }
 
             Usuario guardado = usuarioService.crear(usuario);
@@ -146,22 +146,10 @@ public class UsuarioController {
             Usuario datosActualizados = mapper.readValue(usuarioJson, Usuario.class);
 
             if (imagen != null && !imagen.isEmpty()) {
-                usuarioRepository.findById(id).ifPresent(usuarioViejo -> {
-                    String viejaImagen = usuarioViejo.getImagen();
-                    if (viejaImagen != null && !viejaImagen.isBlank()) {
-                        try {
-                            Files.deleteIfExists(Paths.get("src/main/resources/static/imagenes/usuarios", viejaImagen));
-                        } catch (IOException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                });
+                usuarioRepository.findById(id).ifPresent(usuarioViejo ->
+                        imagenes.eliminar("usuarios", usuarioViejo.getImagen()));
 
-                String nombreArchivo = System.currentTimeMillis() + "_" + imagen.getOriginalFilename();
-                Path ruta = Paths.get("src/main/resources/static/imagenes/usuarios/" + nombreArchivo);
-                Files.createDirectories(ruta.getParent());
-                Files.write(ruta, imagen.getBytes());
-                datosActualizados.setImagen(nombreArchivo);
+                datosActualizados.setImagen(imagenes.guardar("usuarios", imagen));
             }
 
             return usuarioService.actualizar(id, datosActualizados)

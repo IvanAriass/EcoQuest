@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 
 import com.proyecto.spring.modelos.Usuario;
 import com.proyecto.spring.repository.UsuarioRepository;
+import com.proyecto.spring.util.ImagenesStorage;
 
 @Service
 public class UsuarioService {
@@ -27,6 +28,9 @@ public class UsuarioService {
 
     @Value("${app.base.url}")
     private String baseUrl;
+
+    @Autowired
+    private ImagenesStorage imagenes;
 
     public List<Usuario> obtenerTodos() {
         return usuarioRepository.findByBloqueadoFalse().stream()
@@ -76,15 +80,7 @@ public class UsuarioService {
         if (usuarioOpt.isEmpty())
             return false;
 
-        String nombreImagen = usuarioOpt.get().getImagen();
-        if (nombreImagen != null && !nombreImagen.isBlank()) {
-            Path rutaImagen = Paths.get("src/main/resources/static/imagenes/usuarios", nombreImagen);
-            try {
-                Files.deleteIfExists(rutaImagen);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
+        imagenes.eliminar("usuarios", usuarioOpt.get().getImagen());
 
         usuarioRepository.deleteById(id);
         return true;

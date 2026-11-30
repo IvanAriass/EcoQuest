@@ -4,6 +4,7 @@ import com.proyecto.spring.modelos.Categoria;
 import com.proyecto.spring.modelos.Producto;
 import com.proyecto.spring.repository.CategoriaRepository;
 import com.proyecto.spring.repository.ProductoRepository;
+import com.proyecto.spring.util.ImagenesStorage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,9 @@ public class ProductoService {
 
     @Value("${app.base.url}")
     private String baseUrl;
+
+    @Autowired
+    private ImagenesStorage imagenes;
 
     public List<Producto> obtenerTodos() {
         return productoRepository.findAll().stream()
@@ -94,15 +98,7 @@ public class ProductoService {
         if (productoOpt.isEmpty())
             return false;
 
-        String nombreImagen = productoOpt.get().getImagen();
-        if (nombreImagen != null && !nombreImagen.isBlank()) {
-            Path rutaImagen = Paths.get("src/main/resources/static/imagenes/productos", nombreImagen);
-            try {
-                Files.deleteIfExists(rutaImagen);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
+        imagenes.eliminar("productos", productoOpt.get().getImagen());
 
         productoRepository.deleteById(id);
         return true;

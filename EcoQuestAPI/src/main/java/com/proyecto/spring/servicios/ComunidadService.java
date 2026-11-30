@@ -17,6 +17,7 @@ import com.proyecto.spring.modelos.UsuarioComunidad;
 import com.proyecto.spring.repository.ComunidadRepository;
 import com.proyecto.spring.repository.UsuarioComunidadRepository;
 import com.proyecto.spring.repository.UsuarioRepository;
+import com.proyecto.spring.util.ImagenesStorage;
 
 @Service
 public class ComunidadService {
@@ -32,6 +33,9 @@ public class ComunidadService {
 
     @Value("${app.base.url}")
     private String baseUrl;
+
+    @Autowired
+    private ImagenesStorage imagenes;
 
     public List<Comunidad> obtenerTodos() {
         return comunidadRepository.findAll().stream()
@@ -90,15 +94,7 @@ public class ComunidadService {
         Optional<Comunidad> comunidadOpt = comunidadRepository.findById(id);
         if (comunidadOpt.isEmpty()) return false;
 
-        String nombreImagen = comunidadOpt.get().getImagen();
-        if (nombreImagen != null && !nombreImagen.isBlank()) {
-            Path rutaImagen = Paths.get("src/main/resources/static/imagenes/comunidades", nombreImagen);
-            try {
-                Files.deleteIfExists(rutaImagen);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
+        imagenes.eliminar("comunidades", comunidadOpt.get().getImagen());
 
         comunidadRepository.deleteById(id);
         return true;

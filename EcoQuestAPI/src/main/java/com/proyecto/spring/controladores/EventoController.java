@@ -29,6 +29,7 @@ import com.proyecto.spring.dto.EventoDTO;
 import com.proyecto.spring.modelos.Evento;
 import com.proyecto.spring.repository.EventoRepository;
 import com.proyecto.spring.servicios.EventoService;
+import com.proyecto.spring.util.ImagenesStorage;
 
 @RestController
 @RequestMapping("/api/eventos")
@@ -42,6 +43,9 @@ public class EventoController {
 
     @Autowired
     private EventoRepository eventoRepository;
+
+    @Autowired
+    private ImagenesStorage imagenes;
 
     @GetMapping
     public List<EventoDTO> obtenerTodos() {
@@ -68,7 +72,7 @@ public class EventoController {
     @GetMapping("/imagen/{nombreImagen}")
     public ResponseEntity<byte[]> getImage(@PathVariable String nombreImagen) {
         try {
-            Path imagePath = Paths.get("src/main/resources/static/imagenes/eventos", nombreImagen);
+            Path imagePath = imagenes.ruta("eventos", nombreImagen);
 
             if (!Files.exists(imagePath)) {
                 return ResponseEntity.notFound().build();
@@ -117,11 +121,7 @@ public class EventoController {
             Evento evento = objectMapper.readValue(eventoJson, Evento.class);
 
             if (imagen != null && !imagen.isEmpty()) {
-                String nombreArchivo = System.currentTimeMillis() + "_" + imagen.getOriginalFilename();
-                Path ruta = Paths.get("src/main/resources/static/imagenes/eventos/" + nombreArchivo);
-                Files.createDirectories(ruta.getParent());
-                Files.write(ruta, imagen.getBytes());
-                evento.setImagen(nombreArchivo);
+                evento.setImagen(imagenes.guardar("eventos", imagen));
             }
 
             Evento guardado = eventoService.crear(evento);
@@ -168,22 +168,10 @@ public class EventoController {
             Evento datosActualizados = objectMapper.readValue(eventoJson, Evento.class);
 
             if (imagen != null && !imagen.isEmpty()) {
-                eventoRepository.findById(id).ifPresent(eventoViejo -> {
-                    String viejaImagen = eventoViejo.getImagen();
-                    if (viejaImagen != null && !viejaImagen.isBlank()) {
-                        try {
-                            Files.deleteIfExists(Paths.get("src/main/resources/static/imagenes/eventos", viejaImagen));
-                        } catch (IOException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                });
+                eventoRepository.findById(id).ifPresent(eventoViejo ->
+                        imagenes.eliminar("eventos", eventoViejo.getImagen()));
 
-                String nombreArchivo = System.currentTimeMillis() + "_" + imagen.getOriginalFilename();
-                Path ruta = Paths.get("src/main/resources/static/imagenes/eventos/" + nombreArchivo);
-                Files.createDirectories(ruta.getParent());
-                Files.write(ruta, imagen.getBytes());
-                datosActualizados.setImagen(nombreArchivo);
+                datosActualizados.setImagen(imagenes.guardar("eventos", imagen));
             }
 
             return eventoService.actualizar(id, datosActualizados)

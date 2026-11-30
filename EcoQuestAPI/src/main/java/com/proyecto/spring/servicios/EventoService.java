@@ -19,6 +19,7 @@ import com.proyecto.spring.repository.ComentarioRepository;
 import com.proyecto.spring.repository.ComunidadRepository;
 import com.proyecto.spring.repository.EventoRepository;
 import com.proyecto.spring.repository.UsuarioRepository;
+import com.proyecto.spring.util.ImagenesStorage;
 
 import com.proyecto.spring.servicios.PuntosService;
 
@@ -42,6 +43,9 @@ public class EventoService {
 
     @Value("${app.base.url}")
     private String baseUrl;
+
+    @Autowired
+    private ImagenesStorage imagenes;
 
     private void prefijarImagenes(EventoDTO dto) {
         if (dto.imagen != null && !dto.imagen.isBlank()) {
@@ -132,6 +136,8 @@ public class EventoService {
             evento.setDescripcion(eventoActualizado.getDescripcion());
             evento.setFechaHora(eventoActualizado.getFechaHora());
             evento.setUbicacion(eventoActualizado.getUbicacion());
+            evento.setLatitud(eventoActualizado.getLatitud());
+            evento.setLongitud(eventoActualizado.getLongitud());
             evento.setImagen(eventoActualizado.getImagen());
             return eventoRepository.save(evento);
         });
@@ -167,15 +173,7 @@ public class EventoService {
 
         comentarioRepository.deleteByEventoId(id);
 
-        String nombreImagen = eventoOpt.get().getImagen();
-        if (nombreImagen != null && !nombreImagen.isBlank()) {
-            Path rutaImagen = Paths.get("src/main/resources/static/imagenes/eventos", nombreImagen);
-            try {
-                Files.deleteIfExists(rutaImagen);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }
+        imagenes.eliminar("eventos", eventoOpt.get().getImagen());
 
         eventoRepository.deleteById(id);
         return true;

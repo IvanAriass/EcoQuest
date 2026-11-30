@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.proyecto.spring.modelos.Producto;
 import com.proyecto.spring.repository.ProductoRepository;
 import com.proyecto.spring.servicios.ProductoService;
+import com.proyecto.spring.util.ImagenesStorage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
@@ -27,6 +28,9 @@ public class ProductoController {
     @Autowired
     private ProductoRepository productoRepository;
 
+    @Autowired
+    private ImagenesStorage imagenes;
+
     @GetMapping
     public List<Producto> obtenerTodos() {
         return productoService.obtenerTodos();
@@ -47,7 +51,7 @@ public class ProductoController {
     @GetMapping("/imagen/{nombreImagen}")
     public ResponseEntity<byte[]> getImage(@PathVariable String nombreImagen) {
         try {
-            Path imagePath = Paths.get("src/main/resources/static/imagenes/productos", nombreImagen);
+            Path imagePath = imagenes.ruta("productos", nombreImagen);
 
             if (!Files.exists(imagePath)) {
                 return ResponseEntity.notFound().build();
@@ -97,11 +101,7 @@ public class ProductoController {
             Producto producto = mapper.readValue(productoJson, Producto.class);
 
             if (imagen != null && !imagen.isEmpty()) {
-                String nombreArchivo = System.currentTimeMillis() + "_" + imagen.getOriginalFilename();
-                Path ruta = Paths.get("src/main/resources/static/imagenes/productos/" + nombreArchivo);
-                Files.createDirectories(ruta.getParent());
-                Files.write(ruta, imagen.getBytes());
-                producto.setImagen(nombreArchivo);
+                producto.setImagen(imagenes.guardar("productos", imagen));
             }
 
             Producto guardado = productoService.crear(producto);
@@ -124,22 +124,10 @@ public class ProductoController {
             Producto datosActualizados = mapper.readValue(productoJson, Producto.class);
 
             if (imagen != null && !imagen.isEmpty()) {
-                productoRepository.findById(id).ifPresent(productoViejo -> {
-                    String viejaImagen = productoViejo.getImagen();
-                    if (viejaImagen != null && !viejaImagen.isBlank()) {
-                        try {
-                            Files.deleteIfExists(Paths.get("src/main/resources/static/imagenes/productos", viejaImagen));
-                        } catch (IOException e) {
-                            e.printStackTrace();
-                        }
-                    }
-                });
+                productoRepository.findById(id).ifPresent(productoViejo ->
+                        imagenes.eliminar("productos", productoViejo.getImagen()));
 
-                String nombreArchivo = System.currentTimeMillis() + "_" + imagen.getOriginalFilename();
-                Path ruta = Paths.get("src/main/resources/static/imagenes/productos/" + nombreArchivo);
-                Files.createDirectories(ruta.getParent());
-                Files.write(ruta, imagen.getBytes());
-                datosActualizados.setImagen(nombreArchivo);
+                datosActualizados.setImagen(imagenes.guardar("productos", imagen));
             }
 
             return productoService.actualizar(id, datosActualizados)
