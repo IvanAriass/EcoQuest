@@ -15,7 +15,8 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 
 @Entity
-@JsonPropertyOrder({ "id", "nombre", "descripcion", "fechaHora", "ubicacion", "imagen", "estado", "usuarios", "comunidad" })
+@JsonPropertyOrder({ "id", "nombre", "descripcion", "fechaHora", "ubicacion", "latitud", "longitud", "imagen", "estado",
+        "usuarios", "comunidad" })
 public class Evento {
 
     @Id
@@ -25,6 +26,8 @@ public class Evento {
     private String descripcion;
     private LocalDateTime fechaHora;
     private String ubicacion;
+    private Double latitud;
+    private Double longitud;
     private String imagen;
     private String estado;
     private String motivoCancelacion;
@@ -91,6 +94,22 @@ public class Evento {
         this.ubicacion = ubicacion;
     }
 
+    public Double getLatitud() {
+        return latitud;
+    }
+
+    public void setLatitud(Double latitud) {
+        this.latitud = latitud;
+    }
+
+    public Double getLongitud() {
+        return longitud;
+    }
+
+    public void setLongitud(Double longitud) {
+        this.longitud = longitud;
+    }
+
     public String getImagen() {
         return imagen;
     }
@@ -140,6 +159,8 @@ public class Evento {
         result = prime * result + ((descripcion == null) ? 0 : descripcion.hashCode());
         result = prime * result + ((fechaHora == null) ? 0 : fechaHora.hashCode());
         result = prime * result + ((ubicacion == null) ? 0 : ubicacion.hashCode());
+        result = prime * result + ((latitud == null) ? 0 : latitud.hashCode());
+        result = prime * result + ((longitud == null) ? 0 : longitud.hashCode());
         result = prime * result + ((imagen == null) ? 0 : imagen.hashCode());
         result = prime * result + ((usuarios == null) ? 0 : usuarios.hashCode());
         result = prime * result + ((comunidad == null) ? 0 : comunidad.hashCode());
@@ -182,6 +203,16 @@ public class Evento {
                 return false;
         } else if (!ubicacion.equals(other.ubicacion))
             return false;
+        if (latitud == null) {
+            if (other.latitud != null)
+                return false;
+        } else if (!latitud.equals(other.latitud))
+            return false;
+        if (longitud == null) {
+            if (other.longitud != null)
+                return false;
+        } else if (!longitud.equals(other.longitud))
+            return false;
         if (imagen == null) {
             if (other.imagen != null)
                 return false;
@@ -213,7 +244,8 @@ public class Evento {
     @Override
     public String toString() {
         return "Evento [id=" + id + ", nombre=" + nombre + ", descripcion=" + descripcion + ", fechaHora=" + fechaHora
-                + ", ubicacion=" + ubicacion + ", imagen=" + imagen + ", usuarios=" + usuarios + ", comunidad="
+                + ", ubicacion=" + ubicacion + ", latitud=" + latitud + ", longitud=" + longitud + ", imagen=" + imagen
+                + ", usuarios=" + usuarios + ", comunidad="
                 + comunidad + ", estado=" + estado + ", motivoCancelacion=" + motivoCancelacion + "]";
     }
 

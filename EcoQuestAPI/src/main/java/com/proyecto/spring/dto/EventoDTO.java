@@ -3,7 +3,7 @@ package com.proyecto.spring.dto;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.proyecto.spring.modelos.Evento;
 
-@JsonPropertyOrder({ "id", "nombre", "descripcion", "fechaHora", "ubicacion", "imagen", "estado", "motivoCancelacion", "nombreComunidad", "imagenComunidad" })
+@JsonPropertyOrder({ "id", "nombre", "descripcion", "fechaHora", "ubicacion", "latitud", "longitud", "imagen", "estado", "motivoCancelacion", "nombreComunidad", "imagenComunidad" })
 public class EventoDTO {
 
     public Long id;
@@ -11,6 +11,8 @@ public class EventoDTO {
     public String descripcion;
     public String fechaHora;
     public String ubicacion;
+    public Double latitud;
+    public Double longitud;
     public String imagen;
     public String estado;
     public String motivoCancelacion;
@@ -25,6 +27,8 @@ public class EventoDTO {
         this.descripcion = e.getDescripcion();
         this.fechaHora = e.getFechaHora() != null ? e.getFechaHora().toString() : null;
         this.ubicacion = e.getUbicacion();
+        this.latitud = e.getLatitud();
+        this.longitud = e.getLongitud();
         this.imagen = e.getImagen();
         this.estado = e.getEstado();
         this.motivoCancelacion = e.getMotivoCancelacion();

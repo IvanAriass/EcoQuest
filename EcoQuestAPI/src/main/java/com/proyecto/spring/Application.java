@@ -4,6 +4,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
@@ -34,6 +36,19 @@ import jakarta.transaction.Transactional;
 @SpringBootApplication
 public class Application {
 
+	/**
+	 * Coordenadas de las ubicaciones usadas en los datos de ejemplo. Se usan tanto
+	 * al sembrar la base de datos como para completar bases ya existentes.
+	 */
+	private static final Map<String, double[]> COORDENADAS_DEMO = Map.of(
+			"sierra norte", new double[] { 40.9423, -3.7594 },
+			"centro cultural", new double[] { 40.4258, -3.6906 },
+			"pedriza", new double[] { 40.7694, -3.8936 },
+			"cabo de gata", new double[] { 36.7212, -2.1919 },
+			"playa de la malvarrosa", new double[] { 39.4747, -0.3236 },
+			"centro cívico", new double[] { 39.4699, -0.3763 },
+			"parque del retiro", new double[] { 40.4153, -3.6845 });
+
 	public static void main(String[] args) {
 		SpringApplication.run(Application.class, args);
 	}
@@ -51,6 +66,8 @@ public class Application {
 			RetoRepository retoRepository,
 			RolRepository rolRepository) {
 		return (args) -> {
+			completarCoordenadasDemo(eventoRepository);
+
 			if (comunidadRepository.count() > 0) {
 				System.out.println("********************************************************************************");
 				System.out.println("La base de datos ya tiene datos. Se omite la carga inicial.");
@@ -182,6 +199,14 @@ public class Application {
 			e5.setComunidad(c3);
 			e6.setComunidad(c7);
 			e7.setComunidad(c8);
+			// Coordenadas para la vista de mapa
+			aplicarCoordenadasDemo(e1);
+			aplicarCoordenadasDemo(e2);
+			aplicarCoordenadasDemo(e3);
+			aplicarCoordenadasDemo(e4);
+			aplicarCoordenadasDemo(e5);
+			aplicarCoordenadasDemo(e6);
+			aplicarCoordenadasDemo(e7);
 			eventoRepository.save(e1);
 			eventoRepository.save(e2);
 			eventoRepository.save(e3);
@@ -279,6 +304,32 @@ public class Application {
 			System.out.println("Datos de ejemplo cargados correctamente");
 			System.out.println("********************************************************************************");
 		};
+	}
+
+	/**
+	 * Rellena las coordenadas de los eventos de ejemplo creados antes de existir la
+	 * vista de mapa. Solo actúa sobre eventos que aún no tienen coordenadas.
+	 */
+	private void completarCoordenadasDemo(EventoRepository eventoRepository) {
+		eventoRepository.findAll().stream()
+				.filter(e -> e.getLatitud() == null || e.getLongitud() == null)
+				.forEach(e -> {
+					aplicarCoordenadasDemo(e);
+					if (e.getLatitud() != null && e.getLongitud() != null) {
+						eventoRepository.save(e);
+					}
+				});
+	}
+
+	private static void aplicarCoordenadasDemo(Evento evento) {
+		if (evento.getUbicacion() == null) {
+			return;
+		}
+		double[] coordenada = COORDENADAS_DEMO.get(evento.getUbicacion().trim().toLowerCase(Locale.ROOT));
+		if (coordenada != null) {
+			evento.setLatitud(coordenada[0]);
+			evento.setLongitud(coordenada[1]);
+		}
 	}
 
 	private static Rol crarRolConPermisos(String nombre, int nivel, String emoji,

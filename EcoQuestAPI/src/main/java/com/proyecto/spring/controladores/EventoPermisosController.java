@@ -50,11 +50,27 @@ public class EventoPermisosController {
             evento.setFechaHora(LocalDateTime.parse(fechaStr));
         }
         evento.setUbicacion((String) body.get("ubicacion"));
+        evento.setLatitud(leerDouble(body.get("latitud")));
+        evento.setLongitud(leerDouble(body.get("longitud")));
         evento.setImagen((String) body.getOrDefault("imagen", ""));
         evento.setEstado("ACTIVO");
 
         return eventoService.crearEnComunidad(comunidadId, evento)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
+    }
+
+    private static Double leerDouble(Object valor) {
+        if (valor instanceof Number numero) {
+            return numero.doubleValue();
+        }
+        if (valor instanceof String texto && !texto.isBlank()) {
+            try {
+                return Double.valueOf(texto);
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        }
+        return null;
     }
 }
