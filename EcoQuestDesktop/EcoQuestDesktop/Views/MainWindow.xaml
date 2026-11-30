@@ -78,6 +78,7 @@
                                 <RowDefinition Height="*" />
                                 <RowDefinition Height="*" />
                                 <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
                             </Grid.RowDefinitions>
 
                             <Button
@@ -142,6 +143,21 @@
 
                             <Button
                                 Grid.Row="4"
+                                Command="{Binding AbrirVentanaMapaCommand}"
+                                Style="{StaticResource SidebarButton}">
+
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock
+                                        HorizontalAlignment="Center"
+                                        FontSize="28"
+                                        Text="🗺️" />
+                                    <TextBlock Margin="0,4,0,0" Text="Mapa" />
+                                </StackPanel>
+
+                            </Button>
+
+                            <Button
+                                Grid.Row="5"
                                 Command="{Binding AbrirVentanaRetosCommand}"
                                 Style="{StaticResource SidebarButton}">
 

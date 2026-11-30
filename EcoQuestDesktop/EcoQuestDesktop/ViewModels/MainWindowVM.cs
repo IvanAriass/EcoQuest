@@ -1,5 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
+using EcoQuestDesktop.Messages;
 using EcoQuestDesktop.Services;
 using System;
 using System.Collections.Generic;
@@ -22,6 +24,12 @@ namespace EcoQuestDesktop.ViewModels
         {
             sn = new NavegacionService();
             ContenidoVentana = sn.ObtenerVentanaUsuarios();
+
+            // Permite abrir el mapa centrado en la ubicación de un evento.
+            WeakReferenceMessenger.Default.Register<AbrirMapaEnUbicacionMessage>(this, (r, m) =>
+            {
+                ContenidoVentana = sn.ObtenerVentanaMapa(m.Latitud, m.Longitud);
+            });
         }
 
 
@@ -53,6 +61,12 @@ namespace EcoQuestDesktop.ViewModels
         public void AbrirVentanaRetos()
         {
             ContenidoVentana = sn.ObtenerVentanaRetos();
+        }
+
+        [RelayCommand]
+        public void AbrirVentanaMapa()
+        {
+            ContenidoVentana = sn.ObtenerVentanaMapa();
         }
 
     }

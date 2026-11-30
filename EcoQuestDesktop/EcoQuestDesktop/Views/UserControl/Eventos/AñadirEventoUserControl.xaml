@@ -4,6 +4,7 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:uc="clr-namespace:EcoQuestDesktop.Views.Mapas"
     xmlns:vm="clr-namespace:EcoQuestDesktop.ViewModels.Eventos"
     d:DesignHeight="520"
     d:DesignWidth="700"
@@ -14,14 +15,15 @@
     </UserControl.DataContext>
 
     <Grid>
-        <StackPanel
-            MaxWidth="460"
-            HorizontalAlignment="Center"
-            VerticalAlignment="Top">
-            <TextBlock
-                Margin="0,40,0,28"
-                Style="{StaticResource FormTitleText}"
-                Text="Añadir Evento" />
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel
+                MaxWidth="460"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Top">
+                <TextBlock
+                    Margin="0,20,0,20"
+                    Style="{StaticResource FormTitleText}"
+                    Text="Añadir Evento" />
 
             <Border
                 Padding="28,24"
@@ -58,6 +60,24 @@
                                 Style="{StaticResource FormTextBox}"
                                 Text="{Binding Ubicacion, UpdateSourceTrigger=PropertyChanged}" />
                         </Border>
+                    </StackPanel>
+
+                    <!--  Ubicación en el mapa  -->
+                    <StackPanel Margin="0,0,0,16">
+                        <TextBlock
+                            Margin="0,0,0,6"
+                            Style="{StaticResource FormLabel}"
+                            Text="Ubicación en el mapa" />
+                        <Border
+                            Height="220"
+                            Style="{StaticResource FormInputBorder}">
+                            <uc:MapaSelectorUserControl DataContext="{Binding Mapa}" />
+                        </Border>
+                        <TextBlock
+                            Margin="0,6,0,0"
+                            FontSize="11"
+                            Foreground="#6B7C72"
+                            Text="Haz clic sobre el mapa para colocar el punto del evento." />
                     </StackPanel>
 
                     <!--  Descripción  -->
@@ -160,6 +180,7 @@
                         Content="Guardar" />
                 </StackPanel>
             </Border>
-        </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
     </Grid>
 </UserControl>

@@ -101,6 +101,20 @@
                             Foreground="#666"
                             Text="{Binding FechaFormateada, StringFormat='📅 {0}'}" />
 
+                        <Button
+                            Margin="0,0,0,12"
+                            Padding="14,6"
+                            HorizontalAlignment="Left"
+                            Background="#3BB273"
+                            Command="{Binding VerEnMapaCommand}"
+                            Content="Ver en el mapa"
+                            Cursor="Hand"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            Foreground="White"
+                            Style="{StaticResource RoundedButton}"
+                            Visibility="{Binding Evento.TieneUbicacionEnMapa, Converter={StaticResource BooleanToVisibilityConverter}}" />
+
                         <Border
                             Padding="14"
                             Background="#F9F9F9"

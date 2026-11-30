@@ -35,6 +35,16 @@ namespace EcoQuestDesktop.Models
         private string _ubicacion;
 
         [ObservableProperty]
+        [JsonProperty("latitud")]
+        [DataMember]
+        private double? _latitud;
+
+        [ObservableProperty]
+        [JsonProperty("longitud")]
+        [DataMember]
+        private double? _longitud;
+
+        [ObservableProperty]
         [JsonProperty("descripcion")]
         [DataMember]
         private string _descripcion;
@@ -104,6 +114,9 @@ namespace EcoQuestDesktop.Models
 
         [JsonIgnore]
         public DateTime Fecha => DateTime.TryParse(FechaHora, out var dt) ? dt : DateTime.MinValue;
+
+        [JsonIgnore]
+        public bool TieneUbicacionEnMapa => Latitud.HasValue && Longitud.HasValue;
 
         partial void OnImagenChanged(string value)
         {

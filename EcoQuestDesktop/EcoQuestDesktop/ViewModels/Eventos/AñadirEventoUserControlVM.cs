@@ -31,6 +31,9 @@ namespace EcoQuestDesktop.ViewModels.Eventos
         [ObservableProperty]
         private BitmapImage? _previsualizacion;
 
+        /// <summary>Selector de la ubicación del evento sobre el mapa.</summary>
+        public MapaSelectorVM Mapa { get; } = new();
+
         [RelayCommand]
         private void SeleccionarImagen()
         {
@@ -58,9 +61,11 @@ namespace EcoQuestDesktop.ViewModels.Eventos
         {
             try
             {
-                if (string.IsNullOrWhiteSpace(Nombre) || string.IsNullOrWhiteSpace(Ubicacion))
+                if (string.IsNullOrWhiteSpace(Nombre) ||
+                    string.IsNullOrWhiteSpace(Ubicacion) ||
+                    !Mapa.TieneUbicacion)
                 {
-                    MessageBox.Show("Rellena los campos obligatorios", "Aviso",
+                    MessageBox.Show("Rellena los campos obligatorios y elige la ubicación en el mapa", "Aviso",
                         MessageBoxButton.OK, MessageBoxImage.Warning);
                     return;
                 }
@@ -72,7 +77,9 @@ namespace EcoQuestDesktop.ViewModels.Eventos
                     Descripcion,
                     Ubicacion,
                     fechaHora,
-                    RutaImagenLocal
+                    RutaImagenLocal,
+                    Mapa.Latitud,
+                    Mapa.Longitud
                 );
 
                 if (creado != null)
@@ -103,6 +110,7 @@ namespace EcoQuestDesktop.ViewModels.Eventos
             Fecha = null;
             RutaImagenLocal = null;
             Previsualizacion = null;
+            Mapa.Limpiar();
         }
     }
 }

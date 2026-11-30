@@ -1,0 +1,40 @@
+<UserControl
+    x:Class="EcoQuestDesktop.Views.Mapas.MapaSelectorUserControl"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+    d:DesignHeight="220"
+    d:DesignWidth="320"
+    mc:Ignorable="d">
+
+    <!--
+        El DataContext lo pone la vista que lo usa (por ejemplo AñadirEvento):
+        DataContext="{Binding Mapa}" apuntando a un MapaSelectorVM.
+    -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <wv2:WebView2
+            x:Name="MapWebView"
+            Grid.Row="0"
+            Source="about:blank" />
+
+        <Border
+            Grid.Row="1"
+            Padding="8,6"
+            Background="#F5F5F5"
+            BorderBrush="#E0E0E0"
+            BorderThickness="0,1,0,0">
+            <TextBlock
+                FontSize="12"
+                Foreground="#555555"
+                Text="{Binding CoordenadasTexto}" />
+        </Border>
+    </Grid>
+
+</UserControl>

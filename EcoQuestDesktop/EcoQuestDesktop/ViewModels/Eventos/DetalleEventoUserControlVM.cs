@@ -6,6 +6,7 @@ using EcoQuestDesktop.Models;
 using EcoQuestDesktop.Services;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading.Tasks;
 
 namespace EcoQuestDesktop.ViewModels.Eventos
 {
@@ -50,6 +51,17 @@ namespace EcoQuestDesktop.ViewModels.Eventos
                 Comentarios.Add(comentario);
                 NuevoComentario = string.Empty;
             }
+        }
+
+        [RelayCommand]
+        private void VerEnMapa()
+        {
+            if (!Evento.TieneUbicacionEnMapa)
+                return;
+
+            WeakReferenceMessenger.Default.Send(new CerrarDetalleEventoMessage(true));
+            WeakReferenceMessenger.Default.Send(
+                new AbrirMapaEnUbicacionMessage(Evento.Latitud!.Value, Evento.Longitud!.Value));
         }
 
         [RelayCommand]

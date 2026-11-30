@@ -1,4 +1,5 @@
 using EcoQuestDesktop.Views;
+using EcoQuestDesktop.Views.Mapas;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -15,7 +16,29 @@ namespace EcoQuestDesktop.Services
         private static UserControl listadoEventos, añadirEvento, revisarEventos, eliminarEventos;
         private static UserControl listadoComunidades, añadirComunidad, revisarComunidades, eliminarComunidades;
         private static UserControl listadoUsuarios, añadirUsuario, eliminarUsuarios, listadoBloqueados;
-        private static UserControl listadoRetos;
+        private static UserControl listadoRetos, mapaVista;
+
+        public UserControl ObtenerVentanaMapa(double? latitud = null, double? longitud = null)
+        {
+            if (mapaVista is null)
+            {
+                mapaVista = new MapaUserControl();
+            }
+
+            if (mapaVista is MapaUserControl mapa)
+            {
+                if (latitud.HasValue && longitud.HasValue)
+                {
+                    mapa.EnfocarEn(latitud.Value, longitud.Value);
+                }
+                else
+                {
+                    mapa.LimpiarFoco();
+                }
+            }
+
+            return mapaVista;
+        }
 
         public UserControl ObtenerVentanaUsuarios()
         {

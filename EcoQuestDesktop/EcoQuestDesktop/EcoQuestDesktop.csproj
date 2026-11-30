@@ -54,6 +54,7 @@
 	  <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.2" />
 	  <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
 	  <PackageReference Include="RestSharp" Version="113.1.0" />
+	  <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.3065.39" />
 	</ItemGroup>
 
 	<ItemGroup>

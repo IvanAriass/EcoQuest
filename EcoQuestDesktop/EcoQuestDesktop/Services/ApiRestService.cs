@@ -495,7 +495,7 @@ namespace EcoQuestDesktop.Services
             catch { return new(); }
         }
 
-        public static async Task<Evento?> CrearEvento(string nombre, string descripcion, string ubicacion, string fechaHora, string? rutaImagen)
+        public static async Task<Evento?> CrearEvento(string nombre, string descripcion, string ubicacion, string fechaHora, string? rutaImagen, double? latitud = null, double? longitud = null)
         {
             RestClient client = new(Properties.Settings.Default.ApiRestEndPoint);
             RestRequest request = new("eventos/con-imagen", Method.Post);
@@ -505,6 +505,8 @@ namespace EcoQuestDesktop.Services
                 nombre,
                 descripcion,
                 ubicacion,
+                latitud,
+                longitud,
                 fechaHora,
                 estado = "ACTIVO"
             });
