@@ -8,6 +8,8 @@ data class EventoDto(
     @SerializedName("descripcion")      val descripcion: String = "",
     @SerializedName("fechaHora")        val fechaHora: String = "",
     @SerializedName("ubicacion")        val ubicacion: String = "",
+    @SerializedName("latitud")          val latitud: Double? = null,
+    @SerializedName("longitud")         val longitud: Double? = null,
     @SerializedName("imagen")           val imagen: String = "",
     @SerializedName("estado")           val estado: String = "",
     @SerializedName("motivoCancelacion") val motivoCancelacion: String? = null,

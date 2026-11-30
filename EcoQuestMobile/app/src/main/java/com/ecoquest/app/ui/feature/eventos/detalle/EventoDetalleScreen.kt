@@ -156,10 +156,19 @@ fun EventoDetalleScreen(
                                 value = formatearFechaHora(evento.fechaHora)
                             )
                             if (evento.ubicacion.isNotBlank()) {
+                                val coordenadas = evento.latitud
+                                    ?.let { latitud -> evento.longitud?.let { longitud -> latitud to longitud } }
                                 InfoItem(
                                     icon = Icons.Filled.LocationOn,
                                     label = "Ubicaci\u00f3n",
-                                    value = evento.ubicacion
+                                    value = evento.ubicacion,
+                                    onClick = coordenadas?.let { (latitud, longitud) ->
+                                        {
+                                            onEvent(
+                                                EventoDetalleEvent.OnVerUbicacionEnMapa(latitud, longitud)
+                                            )
+                                        }
+                                    }
                                 )
                             }
                         }
@@ -675,9 +684,15 @@ private fun ComentarioItem(
 private fun InfoItem(
     icon: ImageVector,
     label: String,
-    value: String
+    value: String,
+    onClick: (() -> Unit)? = null
 ) {
     Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .then(
+                if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier
+            ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
@@ -695,7 +710,7 @@ private fun InfoItem(
                 tint = MaterialTheme.colorScheme.primary
             )
         }
-        Column {
+        Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = label,
                 style = MaterialTheme.typography.labelSmall,
@@ -706,6 +721,14 @@ private fun InfoItem(
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.SemiBold,
                 color = MaterialTheme.colorScheme.onSurface
+            )
+        }
+        if (onClick != null) {
+            Icon(
+                imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                contentDescription = "Ver en el mapa",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.size(22.dp)
             )
         }
         Spacer(modifier = Modifier.width(4.dp))

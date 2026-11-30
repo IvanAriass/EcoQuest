@@ -95,6 +95,7 @@ class EventoDetalleViewModel @Inject constructor(
                 }
             }
             is EventoDetalleEvent.OnNavigateToPerfilUsuario -> { }
+            is EventoDetalleEvent.OnVerUbicacionEnMapa -> { }
             is EventoDetalleEvent.OnExpandirComentario -> {
                 val comentarioId = event.comentarioId
                 _state.update { it.copy(comentarioExpandidos = it.comentarioExpandidos + comentarioId) }

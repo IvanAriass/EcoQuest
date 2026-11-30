@@ -58,6 +58,9 @@ import com.ecoquest.app.ui.feature.perfil.PerfilScreen
 import com.ecoquest.app.ui.feature.perfil.PerfilViewModel
 import com.ecoquest.app.ui.feature.perfil.PerfilUsuarioScreen
 import com.ecoquest.app.ui.feature.perfil.PerfilUsuarioViewModel
+import com.ecoquest.app.ui.feature.mapa.MapaEvent
+import com.ecoquest.app.ui.feature.mapa.MapaScreen
+import com.ecoquest.app.ui.feature.mapa.MapaViewModel
 import com.ecoquest.app.ui.feature.tienda.TiendaScreen
 import com.ecoquest.app.ui.feature.tienda.TiendaViewModel
 import kotlinx.serialization.Serializable
@@ -177,6 +180,9 @@ object Routes {
 
     @Serializable
     data class GestionComunidad(val comunidadId: Int)
+
+    @Serializable
+    data class Mapa(val latitud: Double = 0.0, val longitud: Double = 0.0, val enfocar: Boolean = false)
 }
 
 fun NavGraphBuilder.appNavGraph(
@@ -247,6 +253,14 @@ fun NavGraphBuilder.appNavGraph(
             when (event) {
                 is EventoDetalleEvent.OnNavigateToPerfilUsuario ->
                     navController.navigate(Routes.PerfilUsuario(event.usuarioId))
+                is EventoDetalleEvent.OnVerUbicacionEnMapa ->
+                    navController.navigate(
+                        Routes.Mapa(
+                            latitud = event.latitud,
+                            longitud = event.longitud,
+                            enfocar = true
+                        )
+                    )
                 else -> vm.onEvent(event)
             }
         })
@@ -301,6 +315,20 @@ fun NavGraphBuilder.appNavGraph(
         val vm: TiendaViewModel = hiltViewModel()
         val uiState by vm.state.collectAsState()
         TiendaScreen(uiState = uiState, onEvent = { event -> vm.onEvent(event) })
+    }
+
+    composable<Routes.Mapa>(
+        enterTransition = { scaleFadeIn() },
+        exitTransition = { scaleFadeOut() },
+        popEnterTransition = { scaleFadeIn() },
+        popExitTransition = { scaleFadeOut() }
+    ) {
+        val vm: MapaViewModel = hiltViewModel()
+        val uiState by vm.state.collectAsState()
+        MapaScreen(
+            uiState = uiState,
+            onEvent = { event -> vm.onEvent(event) }
+        )
     }
 
     composable<Routes.Perfil>(

@@ -39,7 +39,7 @@ import com.ecoquest.app.data.local.entity.UsuarioEventoEntity
         TransaccionPuntosEntity::class,
         UsuarioCosmeticoEntity::class
     ],
-    version = 16,
+    version = 17,
     exportSchema = false
 )
 abstract class EcoQuestDatabase : RoomDatabase() {

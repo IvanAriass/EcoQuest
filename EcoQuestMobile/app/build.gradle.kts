@@ -48,6 +48,9 @@ android {
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
+        jniLibs {
+            useLegacyPackaging = true
+        }
     }
 
 }
@@ -68,6 +71,7 @@ dependencies {
     implementation(libs.androidx.emoji2.emojipicker)
     implementation(libs.coil.compose)
     implementation(libs.coil.svg)
+    implementation(libs.org.maplibre.gl.android.sdk)
     implementation(libs.androidx.navigation.runtime.ktx)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.compose.runtime)

@@ -6,6 +6,8 @@ data class Evento(
     val descripcion: String = "",
     val fechaHora: String = "",
     val ubicacion: String = "",
+    val latitud: Double? = null,
+    val longitud: Double? = null,
     val imagen: String = "",
     val estado: String = "",
     val comunidadId: Long = 0,

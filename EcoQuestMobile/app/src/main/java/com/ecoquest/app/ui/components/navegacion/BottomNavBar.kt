@@ -23,11 +23,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Groups
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Storefront
 import androidx.compose.material3.Icon
@@ -54,6 +56,7 @@ import androidx.compose.ui.unit.sp
 enum class BottomNavTab(val label: String, val routePrefix: String) {
     HOME("Home", "Home"),
     EVENTOS("Eventos", "Eventos"),
+    MAPA("Mapa", "Mapa"),
     COMUNIDADES("Comunidad", "Comunidades"),
     TIENDA("Tienda", "Tienda"),
     PERFIL("Perfil", "Perfil")
@@ -67,6 +70,7 @@ private data class NavIconSet(
 private val iconMap = mapOf(
     BottomNavTab.HOME to NavIconSet(Icons.Filled.Home, Icons.Outlined.Home),
     BottomNavTab.EVENTOS to NavIconSet(Icons.Filled.CalendarMonth, Icons.Outlined.CalendarMonth),
+    BottomNavTab.MAPA to NavIconSet(Icons.Filled.Map, Icons.Outlined.Map),
     BottomNavTab.COMUNIDADES to NavIconSet(Icons.Filled.Groups, Icons.Outlined.Groups),
     BottomNavTab.TIENDA to NavIconSet(Icons.Filled.Storefront, Icons.Outlined.Storefront),
     BottomNavTab.PERFIL to NavIconSet(Icons.Filled.Person, Icons.Outlined.Person)
@@ -81,9 +85,10 @@ fun BottomNavBar(
     val selectedIndex = when {
         currentRoute?.contains("Home", ignoreCase = true) == true && currentRoute?.contains("Evento", ignoreCase = true) != true -> 0
         currentRoute?.contains("Evento", ignoreCase = true) == true -> 1
-        currentRoute?.contains("Comunidad", ignoreCase = true) == true -> 2
-        currentRoute?.contains("Tienda", ignoreCase = true) == true -> 3
-        currentRoute?.contains("Perfil", ignoreCase = true) == true || currentRoute?.contains("Ajustes", ignoreCase = true) == true -> 4
+        currentRoute?.contains("Mapa", ignoreCase = true) == true -> 2
+        currentRoute?.contains("Comunidad", ignoreCase = true) == true -> 3
+        currentRoute?.contains("Tienda", ignoreCase = true) == true -> 4
+        currentRoute?.contains("Perfil", ignoreCase = true) == true || currentRoute?.contains("Ajustes", ignoreCase = true) == true -> 5
         else -> 0
     }
 

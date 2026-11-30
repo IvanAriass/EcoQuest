@@ -98,6 +98,8 @@ class ComunidadDetalleViewModel @Inject constructor(
                             descripcion = event.descripcion,
                             fechaHora = event.fechaHora,
                             ubicacion = event.ubicacion,
+                            latitud = event.latitud,
+                            longitud = event.longitud,
                             imagen = event.imagen,
                             comunidadId = comunidadId,
                             creadorId = usuarioId

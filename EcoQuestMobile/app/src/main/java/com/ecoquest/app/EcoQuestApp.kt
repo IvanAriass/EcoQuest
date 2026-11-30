@@ -8,6 +8,8 @@ import coil.memory.MemoryCache
 import coil.decode.SvgDecoder
 import com.ecoquest.app.data.local.seed.SeedDataInitializer
 import dagger.hilt.android.HiltAndroidApp
+import org.maplibre.android.MapLibre
+import org.maplibre.android.WellKnownTileServer
 import javax.inject.Inject
 
 @HiltAndroidApp
@@ -18,6 +20,10 @@ class EcoQuestApp : Application(), ImageLoaderFactory {
 
     override fun onCreate() {
         super.onCreate()
+        // MapLibre debe inicializarse una única vez, antes de crear cualquier MapView.
+        // La sobrecarga de un solo argumento no registra la configuración en 11.7.0 y
+        // provoca MapLibreConfigurationException al inflar el MapView.
+        MapLibre.getInstance(this, null, WellKnownTileServer.MapLibre)
         seedDataInitializer.initialize()
     }
 

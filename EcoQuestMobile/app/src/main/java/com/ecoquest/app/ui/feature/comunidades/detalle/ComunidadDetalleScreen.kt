@@ -426,8 +426,18 @@ fun ComunidadDetalleScreen(
         EventoDialog(
             config = config,
             onDismiss = { onEvent(ComunidadDetalleEvent.OnDismissDialog) },
-            onConfirm = { nombre, descripcion, fechaHora, ubicacion, imagen ->
-                onEvent(ComunidadDetalleEvent.OnGuardarEvento(nombre, descripcion, fechaHora, ubicacion, imagen))
+            onConfirm = { nombre, descripcion, fechaHora, ubicacion, imagen, latitud, longitud ->
+                onEvent(
+                    ComunidadDetalleEvent.OnGuardarEvento(
+                        nombre = nombre,
+                        descripcion = descripcion,
+                        fechaHora = fechaHora,
+                        ubicacion = ubicacion,
+                        imagen = imagen,
+                        latitud = latitud,
+                        longitud = longitud
+                    )
+                )
             }
         )
     }

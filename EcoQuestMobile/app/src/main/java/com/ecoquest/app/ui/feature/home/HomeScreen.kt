@@ -59,6 +59,12 @@ private fun navigateToTab(navController: androidx.navigation.NavHostController, 
                 launchSingleTop = true
             }
         }
+        BottomNavTab.MAPA -> {
+            navController.navigate(Routes.Mapa()) {
+                popUpTo(0) { inclusive = true }
+                launchSingleTop = true
+            }
+        }
         BottomNavTab.COMUNIDADES -> {
             navController.navigate(Routes.Comunidades) {
                 popUpTo(0) { inclusive = true }

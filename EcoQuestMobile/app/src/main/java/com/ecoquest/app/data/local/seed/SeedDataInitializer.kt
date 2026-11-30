@@ -46,10 +46,10 @@ class SeedDataInitializer @Inject constructor(
         comunidadDao.insertAllIfAbsent(comunidades)
 
         val eventos = listOf(
-            EventoEntity(id = 1, nombre = "Limpieza de Playa", descripcion = "Jornada de limpieza en la playa de la ciudad. Recogeremos residuos y separaremos para reciclar.", fechaHora = "15 Jun 2026, 10:00", ubicacion = "Playa del Carmen", imagen = "", estado = "noticia", comunidadId = 1, creadorId = 1),
-            EventoEntity(id = 2, nombre = "Taller de Reciclaje", descripcion = "Aprende técnicas básicas de reciclaje y reutilización de materiales cotidianos.", fechaHora = "20 Jun 2026, 17:00", ubicacion = "Centro Cultural", imagen = "", estado = "urgente", comunidadId = 2, creadorId = 1),
-            EventoEntity(id = 3, nombre = "Plantación de Árboles", descripcion = "Reforestación del parque urbano. Plantaremos 50 árboles autóctonos.", fechaHora = "25 Jun 2026, 09:00", ubicacion = "Parque Central", imagen = "", estado = "", comunidadId = 3, creadorId = 1),
-            EventoEntity(id = 4, nombre = "Charla sobre Cambio Climático", descripcion = "Expertos hablarán sobre el impacto del cambio climático y cómo podemos actuar.", fechaHora = "30 Jun 2026, 18:30", ubicacion = "Auditorio Municipal", imagen = "", estado = "", comunidadId = 1, creadorId = 1)
+            EventoEntity(id = 1, nombre = "Limpieza de Playa", descripcion = "Jornada de limpieza en la playa de la ciudad. Recogeremos residuos y separaremos para reciclar.", fechaHora = "15 Jun 2026, 10:00", ubicacion = "Playa del Carmen", latitud = 20.6296, longitud = -87.0739, imagen = "", estado = "noticia", comunidadId = 1, creadorId = 1),
+            EventoEntity(id = 2, nombre = "Taller de Reciclaje", descripcion = "Aprende técnicas básicas de reciclaje y reutilización de materiales cotidianos.", fechaHora = "20 Jun 2026, 17:00", ubicacion = "Centro Cultural", latitud = 40.4258, longitud = -3.6906, imagen = "", estado = "urgente", comunidadId = 2, creadorId = 1),
+            EventoEntity(id = 3, nombre = "Plantación de Árboles", descripcion = "Reforestación del parque urbano. Plantaremos 50 árboles autóctonos.", fechaHora = "25 Jun 2026, 09:00", ubicacion = "Parque Central", latitud = 40.4160, longitud = -3.7038, imagen = "", estado = "", comunidadId = 3, creadorId = 1),
+            EventoEntity(id = 4, nombre = "Charla sobre Cambio Climático", descripcion = "Expertos hablarán sobre el impacto del cambio climático y cómo podemos actuar.", fechaHora = "30 Jun 2026, 18:30", ubicacion = "Auditorio Municipal", latitud = 40.4230, longitud = -3.7120, imagen = "", estado = "", comunidadId = 1, creadorId = 1)
         )
         eventoDao.insertAllIfAbsent(eventos)
 
