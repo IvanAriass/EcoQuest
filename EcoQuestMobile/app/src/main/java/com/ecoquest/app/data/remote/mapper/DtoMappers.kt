@@ -1,5 +1,6 @@
 package com.ecoquest.app.data.remote.mapper
 
+import com.ecoquest.app.config.ApiConfig
 import com.ecoquest.app.data.remote.dto.ComentarioDto
 import com.ecoquest.app.data.remote.dto.ComunidadDto
 import com.ecoquest.app.data.remote.dto.EventoDto
@@ -19,16 +20,8 @@ import com.ecoquest.app.domain.model.RolInfo
 import com.ecoquest.app.domain.model.TransaccionPuntos
 import com.ecoquest.app.domain.model.Usuario
 
-private const val API_BASE = "http://10.0.2.2:9000/api"
-private const val LOCALHOST = "http://localhost:9000"
-
-private fun String.toImageUrl(entityPath: String): String {
-    if (isBlank()) return this
-    return if (startsWith("http://") || startsWith("https://"))
-        replace(LOCALHOST, "http://10.0.2.2:9000")
-    else
-        "$API_BASE/$entityPath/$this"
-}
+private fun String.toImageUrl(entityPath: String): String =
+    ApiConfig.normalizarImagen(this, entityPath)
 
 fun UsuarioDto.toDomain(): Usuario = Usuario(
     id = id,

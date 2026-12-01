@@ -1,5 +1,6 @@
 package com.ecoquest.app.di
 
+import com.ecoquest.app.config.ApiConfig
 import com.ecoquest.app.data.remote.ApiService
 import com.ecoquest.app.data.remote.AuthApiService
 import com.ecoquest.app.data.remote.AuthInterceptor
@@ -18,7 +19,7 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
 
-    private const val BASE_URL = "http://10.0.2.2:9000/api/"
+    private val BASE_URL = ApiConfig.baseUrl
 
     @Provides
     @Singleton
@@ -26,7 +27,8 @@ object NetworkModule {
         val loggingInterceptor = HttpLoggingInterceptor()
         loggingInterceptor.level = HttpLoggingInterceptor.Level.BODY
 
-        val timeout = 30L
+        // 60 s: el plan free de Render tarda ~50 s en despertar (cold start)
+        val timeout = 60L
         return OkHttpClient.Builder()
             .addInterceptor(authInterceptor)
             .addInterceptor(loggingInterceptor)

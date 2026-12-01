@@ -1,5 +1,6 @@
 package com.ecoquest.app.data.repository
 
+import com.ecoquest.app.config.ApiConfig
 import com.ecoquest.app.data.local.dao.UsuarioCosmeticoDao
 import com.ecoquest.app.data.local.entity.UsuarioCosmeticoEntity
 import com.ecoquest.app.data.remote.ApiService
@@ -70,13 +71,7 @@ private fun UsuarioCosmeticoEntity.toDomain() = UsuarioCosmetico(
     productoNombre = productoNombre,
     productoTipo = productoTipo,
     productoDescripcion = productoDescripcion,
-    productoImagen = productoImagen.let { img ->
-        if (img.isBlank()) return@let img
-        if (img.startsWith("http://") || img.startsWith("https://"))
-            img.replace("http://localhost:9000", "http://10.0.2.2:9000")
-        else
-            "http://10.0.2.2:9000/api/productos/imagen/$img"
-    },
+    productoImagen = ApiConfig.normalizarImagen(productoImagen, "productos/imagen"),
     productoPrecio = productoPrecio,
     aplicado = aplicado,
     fechaCanje = fechaCanje
